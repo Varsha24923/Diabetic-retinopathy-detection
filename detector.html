@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetic Retinopathy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontawesome/5.15.2/css/all.min.css" />
+    <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div style="height:fit-content; width: 100%; background-color:rgba(0, 0, 0, 0.7);">
+        <div class="side_bar">
+            <div class="profile">
+                <div class="logo">
+                    <span style="color: orangered; font-size: 35px;">D</span>iabetic
+                    <span style="color: orangered; font-size: 35px;">R</span>etinopathy
+                </div>
+            </div>
+            <ul>
+                <li><a href="home"><i class="fas fa-qrcode"></i> Home</a></li>
+                <li><a class="active" href="detector"><i class="fas fa-heart"></i> Detector</a></li>
+                <li><a href="model_parameter"><i class="fas fa-address-book"></i> Model Parameters</a></li>
+                <li><a href="/"><i class="bx bx-log-out"></i> Log out</a></li>
+            </ul>
+        </div>
+        <section style="background-color:rgba(0, 0, 0, 0.0); height: 100%;">
+            <div style="padding: 10px;">
+                <div class="header_text" style="text-align:center; text-transform:uppercase; letter-spacing:3px">
+                    Diabetic Retinopathy
+                </div>
+                <div style="text-align: center;">
+                    <p>Upload the image and get the result</p>
+                </div>
+                <div class="form" style="height: auto; width: 760px; text-align: center;">
+                    <form action="/submit_detector" method="post" enctype="multipart/form-data">
+                        <label for="file"><i class="fas fa-upload"></i> choose a photo</label>
+                        <input type="file" name="file" id="file" style="display: none;">
+                        <input type="submit" name="upload" value="submit" style="border:none;">
+                    </form>
+                </div>
+                <br><br>
+                {% if error %}
+                <h3 id="error" style="margin:auto; color: white; margin-top: 30px; width:250px; height: 40px; letter-spacing: 2px; padding-top: 4px;">
+                    {{error}}
+                </h3>
+                {% endif %}
+
+                <div style="margin-top: 30px; text-align: center;">
+                    {% if filename %}
+                    <img src="{{ url_for('display_image', filename=filename) }}" alt="Uploaded Image" height="300px" width="400px">
+                    {% endif %}
+                </div>
+
+                {% if cnn_prediction %}
+                <div style="margin: 30px auto; font-size: 24px; text-align: center;" class="output_box">
+                    <p class="ml" style="margin: 10px 0;">
+                        <strong>CNN PREDICTION:</strong> <span id="cnn_prediction">{{cnn_prediction}}</span>
+                    </p>
+                    <br>
+                    <p class="ml" style="margin: 10px 0;">
+                        <strong>RESNET PREDICTION:</strong> <span id="resnet_predict">{{resnet_predict}}</span>
+                    </p>
+                    <br>
+                    <p class="ml" style="margin: 10px 0;">
+                        <strong>DENSENET PREDICTION:</strong> <span id="best_predict">{{best_predict}}</span>
+                    </p>
+                    <br>
+                </div>
+                {% endif %}
+                <br><br><br>
+            </div>
+        </section>
+        <br>
+    </div>
+    <script>
+        function dis() {
+            var x = document.getElementById('cnn_prediction').innerText;
+            var y = document.getElementById('resnet_predict').innerText;
+            var z = document.getElementById('best_predict').innerText;
+
+            function colorFor(val) {
+                if (val == 'Unhealthy' || val == 'Proliferate_DR' || val == 'Severe') return "red";
+                if (val == 'Moderate') return "orange";
+                if (val == 'Mild') return "yellow";
+                if (val == 'No_DR') return "green";
+                return "";
+            }
+
+            document.getElementById('cnn_prediction').style.background = colorFor(x);
+            document.getElementById('resnet_predict').style.background = colorFor(y);
+            document.getElementById('best_predict').style.background = colorFor(z);
+        }
+        dis();
+    </script>
+</body>
+</html>

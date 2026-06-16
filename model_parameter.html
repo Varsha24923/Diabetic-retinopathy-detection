@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetic Retinopathy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontawesome/5.15.2/css/all.min.css" />
+    <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div style="background-color:rgba(0, 0, 0, 0.7);">
+        <div class="side_bar">
+            <div class="profile">
+                <div class="logo">
+                    <span style="color: orangered; font-size: 35px;">D</span>iabetic
+                    <span style="color: orangered; font-size: 35px;">R</span>etinopathy
+                </div>
+            </div>
+            <ul>
+                <li><a href="home"><i class="fas fa-qrcode"></i> Home</a></li>
+                <li><a href="detector"><i class="fas fa-heart"></i> Detector</a></li>
+                <li><a class="active" href="model_parameter"><i class="fas fa-address-book"></i> Model Parameters</a></li>
+                <li><a href="/"><i class="bx bx-log-out"></i> Log out</a></li>
+            </ul>
+        </div>
+        <section style="background-color:rgba(0, 0, 0, 0.1); height: auto;">
+            <div style="padding: 10px;">
+                <div class="header_text" style="text-align:center; text-transform:uppercase; letter-spacing:3px;">
+                    Model Parameters
+                </div>
+
+                <div class="header_text" style="text-align:left; text-transform:uppercase; letter-spacing:3px;">
+                    1. CNN
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="{{ url_for('static', filename='model_parameter/1_cnn_classification_report.png') }}" alt="" height="350" width="650">
+                    <p>fig. CNN CLASSIFICATION REPORT</p>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="{{ url_for('static', filename='model_parameter/1_cnn_confusion_matrix.png') }}" alt="" height="500" width="650">
+                    <p>fig. CNN CONFUSION MATRIX</p>
+                </div>
+                <br><hr><br>
+
+                <div class="header_text" style="text-align:left; text-transform:uppercase; letter-spacing:3px;">
+                    2. RESNET
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="{{ url_for('static', filename='model_parameter/2_resnet_classification_report.png') }}" alt="" height="350" width="650">
+                    <p>fig. RESNET CLASSIFICATION REPORT</p>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="{{ url_for('static', filename='model_parameter/2_resnet_confusion_matrix.png') }}" alt="" height="500" width="650">
+                    <p>fig. RESNET CONFUSION MATRIX</p>
+                </div>
+                <br><hr><br>
+
+                <div class="header_text" style="text-align:left; text-transform:uppercase; letter-spacing:3px;">
+                    3. DENSENET
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="{{ url_for('static', filename='model_parameter/3_densenet_classification_report.png') }}" alt="" height="350" width="650">
+                    <p>fig. DENSENET CLASSIFICATION REPORT</p>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="{{ url_for('static', filename='model_parameter/3_densenet_confusion_matrix.png') }}" alt="" height="500" width="650">
+                    <p>fig. DENSENET CONFUSION MATRIX</p>
+                </div>
+                <br><hr><br>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

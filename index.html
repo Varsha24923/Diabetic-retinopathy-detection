@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetic Retinopathy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontawesome/5.15.2/css/all.min.css" />
+    <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div style="background-color:rgba(0, 0, 0, 0.7); height:fit-content;">
+        <div class="side_bar">
+            <div class="profile">
+                <div class="logo">
+                    <span style="color: orangered; font-size: 35px;">D</span>iabetic
+                    <span style="color: orangered; font-size: 35px;">R</span>etinopathy
+                </div>
+            </div>
+            <ul>
+                <li><a class="active" href="home"><i class="fas fa-qrcode"></i> Home</a></li>
+                <li><a href="detector"><i class="fas fa-heart"></i> Detector</a></li>
+                <li><a href="model_parameter"><i class="fas fa-address-book"></i> Model Parameters</a></li>
+                <li><a href="/"><i class="bx bx-log-out"></i> Log out</a></li>
+            </ul>
+        </div>
+        <section style="background-color: rgba(0, 0, 0, 0.0);">
+            <div style="padding: 10px;">
+                <div class="header_text" style="text-align:center; letter-spacing:3px;">
+                    Diabetic Retinopathy
+                </div>
+                <div style="margin-top:20px; font-size: 20px; line-height: 35px;">
+                    <p>
+                        <span style="color: orangered; font-weight: bold; font-size: 23px;">T</span>his
+                        project delves into the evaluation of three prominent deep learning architectures—Basic CNN,
+                        ResNet, and DenseNet—for their efficacy in detecting diabetic retinopathy from retinal images.
+                        Utilizing a diverse dataset, the study employs standard deep learning frameworks to train and
+                        validate each model. The focus extends to exploring the potential benefits of transfer learning on
+                        a limited dataset.
+                    </p>
+                    <p style="margin-top:25px;">
+                        <span style="color: orangered; font-weight: bold; font-size: 23px;">E</span>valuation metrics such as
+                        accuracy, sensitivity, specificity are employed for a comprehensive comparative analysis of the
+                        models. The results and ensuing discussion reveal nuanced performance characteristics, highlighting
+                        potential trade-offs between accuracy and computational demands.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
